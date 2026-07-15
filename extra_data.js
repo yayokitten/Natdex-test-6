@@ -1,0 +1,175 @@
+// Original descriptions written for this app - not copied from any wiki.
+const ABILITY_INFO = {
+"Overgrow":{gen:3,desc:"Boosts Grass-type move power when HP falls below one third."},
+"Chlorophyll":{gen:3,desc:"Doubles Speed during harsh sunlight."},
+"Blaze":{gen:3,desc:"Boosts Fire-type move power when HP falls below one third."},
+"Solar Power":{gen:4,desc:"Raises Sp. Atk in sunlight, but drains HP each turn."},
+"Torrent":{gen:3,desc:"Boosts Water-type move power when HP falls below one third."},
+"Rain Dish":{gen:3,desc:"Gradually restores HP during rain."},
+"Shield Dust":{gen:3,desc:"Blocks the added secondary effects of moves that hit this Pokemon."},
+"Run Away":{gen:3,desc:"Guarantees escape from wild Pokemon battles."},
+"Shed Skin":{gen:3,desc:"Has a chance to randomly heal its own status condition each turn."},
+"Compound Eyes":{gen:3,desc:"Raises the accuracy of its own moves."},
+"Tinted Lens":{gen:4,desc:"Doubles the power of \"not very effective\" moves."},
+"Swarm":{gen:3,desc:"Boosts Bug-type move power when HP falls below one third."},
+"Sniper":{gen:4,desc:"Powers up moves further if they land a critical hit."},
+"Keen Eye":{gen:3,desc:"Prevents accuracy from being lowered by other Pokemon."},
+"Tangled Feet":{gen:4,desc:"Raises evasion while the Pokemon is confused."},
+"Big Pecks":{gen:5,desc:"Protects against Defense-lowering effects."},
+"Guts":{gen:3,desc:"Boosts Attack when affected by a status condition."},
+"Hustle":{gen:3,desc:"Raises Attack but lowers accuracy of physical moves."},
+"Intimidate":{gen:3,desc:"Lowers the opposing Pokemon's Attack on entering battle."},
+"Unnerve":{gen:6,desc:"Makes opposing Pokemon too nervous to eat held Berries."},
+"Static":{gen:3,desc:"May paralyze on contact with this Pokemon."},
+"Lightning Rod":{gen:3,desc:"Draws in Electric-type moves and boosts Sp. Atk instead of being hit."},
+"Sand Veil":{gen:3,desc:"Raises evasion during a sandstorm."},
+"Sand Rush":{gen:5,desc:"Doubles Speed during a sandstorm."},
+"Sand Force":{gen:5,desc:"Boosts Rock, Ground, and Steel move power in a sandstorm."},
+"Poison Point":{gen:3,desc:"May poison on contact with this Pokemon."},
+"Rivalry":{gen:4,desc:"Deals more damage to same-gender targets, less to opposite-gender."},
+"Cute Charm":{gen:3,desc:"May infatuate an attacker that makes contact."},
+"Magic Guard":{gen:4,desc:"Prevents indirect damage such as weather or status conditions."},
+"Friend Guard":{gen:5,desc:"Reduces damage taken by allies in double battles."},
+"Flash Fire":{gen:3,desc:"Powers up its Fire moves when hit by one instead of taking damage."},
+"Drought":{gen:3,desc:"Summons harsh sunlight on entering battle."},
+"Competitive":{gen:5,desc:"Sharply raises Sp. Atk whenever a stat is lowered by a foe."},
+"Infiltrator":{gen:5,desc:"Moves bypass Substitute, Light Screen, and Reflect."},
+"Effect Spore":{gen:3,desc:"May poison, paralyze, or put a contact attacker to sleep."},
+"Dry Skin":{gen:4,desc:"Heals in rain, takes extra Fire damage, loses HP in sun."},
+"Damp":{gen:3,desc:"Prevents Selfdestruct, Explosion, and Aftermath in the area."},
+"Stench":{gen:3,desc:"May cause the target to flinch."},
+"Arena Trap":{gen:3,desc:"Grounded foes cannot flee or switch out."},
+"Pickup":{gen:3,desc:"May find an item after battle."},
+"Technician":{gen:4,desc:"Boosts the power of moves with 60 base power or less."},
+"Cloud Nine":{gen:3,desc:"Negates all weather effects."},
+"Swift Swim":{gen:3,desc:"Doubles Speed during rain."},
+"Vital Spirit":{gen:3,desc:"Prevents falling asleep."},
+"Anger Point":{gen:4,desc:"Maxes Attack after taking a critical hit."},
+"Defiant":{gen:5,desc:"Sharply raises Attack when a stat is lowered by a foe."},
+"Justified":{gen:5,desc:"Raises Attack after being hit by a Dark-type move."},
+"Water Absorb":{gen:3,desc:"Heals HP instead of taking damage from Water moves."},
+"Synchronize":{gen:3,desc:"Passes a burn, poison, or paralysis back to whoever inflicted it."},
+"Inner Focus":{gen:3,desc:"Prevents flinching."},
+"No Guard":{gen:4,desc:"Every move used by or against this Pokemon lands."},
+"Steadfast":{gen:4,desc:"Raises Speed each time the Pokemon flinches."},
+"Gluttony":{gen:4,desc:"Eats held berries early, at half HP instead of a quarter."},
+"Liquid Ooze":{gen:3,desc:"Damages any Pokemon that drains its HP."},
+"Rock Head":{gen:3,desc:"Prevents recoil damage."},
+"Sturdy":{gen:3,desc:"Cannot be knocked out in one hit from full HP."},
+"Flame Body":{gen:3,desc:"May burn on contact with this Pokemon."},
+"Own Tempo":{gen:3,desc:"Prevents confusion."},
+"Regenerator":{gen:5,desc:"Restores some HP when switching out of battle."},
+"Analytic":{gen:5,desc:"Boosts move power if this Pokemon moves last."},
+"Levitate":{gen:3,desc:"Grants full immunity to Ground-type moves."},
+"Weak Armor":{gen:6,desc:"Physical hits lower Defense but sharply raise Speed."},
+"Forewarn":{gen:3,desc:"Reveals one of the opponent's moves on entering battle."},
+"Shell Armor":{gen:3,desc:"Blocks critical hits entirely."},
+"Skill Link":{gen:4,desc:"Multi-hit moves always strike their maximum number of times."},
+"Overcoat":{gen:5,desc:"Protects from weather damage and powder moves."},
+"Insomnia":{gen:3,desc:"Prevents falling asleep."},
+"Hyper Cutter":{gen:3,desc:"Prevents Attack from being lowered by other Pokemon."},
+"Sheer Force":{gen:5,desc:"Removes secondary effects to boost the power of those moves."},
+"Soundproof":{gen:3,desc:"Grants immunity to sound-based moves."},
+"Aftermath":{gen:4,desc:"Damages the attacker that lands the finishing hit."},
+"Harvest":{gen:5,desc:"May regrow a used berry."},
+"Battle Armor":{gen:3,desc:"Blocks critical hits entirely."},
+"Iron Fist":{gen:4,desc:"Boosts the power of punching moves."},
+"Oblivious":{gen:3,desc:"Prevents infatuation and Taunt."},
+"Immunity":{gen:3,desc:"Prevents poisoning."},
+"Serene Grace":{gen:3,desc:"Doubles the chance of a move's secondary effects."},
+"Healer":{gen:5,desc:"May cure an adjacent ally's status condition."},
+"Leaf Guard":{gen:4,desc:"Prevents status conditions in harsh sunlight."},
+"Scrappy":{gen:4,desc:"Allows Normal and Fighting moves to hit Ghost types."},
+"Water Veil":{gen:3,desc:"Prevents burns."},
+"Illuminate":{gen:3,desc:"Raises the wild encounter rate while in the party."},
+"Natural Cure":{gen:3,desc:"Heals its status condition when withdrawn from battle."},
+"Filter":{gen:5,desc:"Reduces damage from super-effective hits."},
+"Reckless":{gen:4,desc:"Boosts the power of recoil moves."},
+"Poison Touch":{gen:5,desc:"May poison on contact with this Pokemon."},
+"Sticky Hold":{gen:3,desc:"Prevents its held item from being taken."},
+"Moxie":{gen:5,desc:"Raises Attack after knocking out a target."},
+"Adaptability":{gen:4,desc:"Boosts the power of moves that share this Pokemon's type."},
+"Anticipation":{gen:4,desc:"Shudders if an opponent has a move that's super effective against it."},
+"Quick Feet":{gen:4,desc:"Boosts Speed while affected by a status condition."},
+"Trace":{gen:3,desc:"Copies an opposing Pokemon's ability on entering battle."},
+"Download":{gen:4,desc:"Compares foe's Def and Sp.Def, then raises its own weaker matching stat."},
+"Mold Breaker":{gen:4,desc:"Moves ignore the target's ability."},
+"Multiscale":{gen:5,desc:"Halves damage taken while at full HP."},
+"Pressure":{gen:3,desc:"Foes lose extra PP when using moves against this Pokemon."},
+"Marvel Scale":{gen:3,desc:"Raises Defense when affected by a status condition."},
+"Snow Cloak":{gen:3,desc:"Raises evasion during hail."},
+"Clear Body":{gen:3,desc:"Prevents other Pokemon from lowering its stats."},
+"Early Bird":{gen:3,desc:"Wakes from sleep in about half the usual time."},
+"Ice Body":{gen:4,desc:"Gradually restores HP during hail."},
+"Hydration":{gen:4,desc:"Heals status conditions each turn during rain."},
+"Cursed Body":{gen:5,desc:"May disable a move that hits this Pokemon."},
+"Limber":{gen:3,desc:"Prevents paralysis."},
+"Imposter":{gen:5,desc:"Transforms into the Pokemon it switches in against."},
+"Rattled":{gen:5,desc:"Raises Speed after being hit by a Bug, Dark, or Ghost move."},
+"Unaware":{gen:5,desc:"Ignores the target's stat changes when attacking or defending."},
+"Frisk":{gen:4,desc:"Reveals the opposing Pokemon's held item on entering battle."},
+"Wonder Skin":{gen:5,desc:"Lowers the accuracy of status moves used against it."},
+"Magnet Pull":{gen:3,desc:"Prevents grounded Steel-type Pokemon from switching out."},
+"Thick Fat":{gen:3,desc:"Halves damage taken from Fire- and Ice-type moves."},
+"Neutralizing Gas":{gen:8,desc:"Suppresses the effects of every other Pokemon's ability on the field."},
+"Volt Absorb":{gen:3,desc:"Heals HP instead of taking damage from Electric moves."}
+};
+
+// Corrected version-exclusive data (RBY). Facts only.
+const GAMES = [
+  {
+    gen: 1, names: ["Red","Blue","Yellow"], year: 1996,
+    blurb: "The originals. Introduces the first 151 Pokemon and the Kanto region.",
+    exclusives: {
+      "Red": ["Ekans","Arbok","Oddish","Gloom","Vileplume","Mankey","Primeape","Growlithe","Arcanine","Scyther","Electabuzz"],
+      "Blue": ["Sandshrew","Sandslash","Vulpix","Ninetales","Meowth","Persian","Bellsprout","Weepinbell","Victreebel","Magmar","Pinsir"]
+    }
+  }
+];
+
+// Gym leader teams - factual trainer battle data (species, level, type, moves), no images.
+const GYM_LEADERS = [
+  {order:1, name:"Brock", city:"Pewter City", type:"rock", team:[
+    {name:"Geodude", level:12, types:["rock","ground"], moves:["Tackle","Defense Curl"]},
+    {name:"Onix", level:14, types:["rock","ground"], moves:["Tackle","Screech","Bide"]}
+  ]},
+  {order:2, name:"Misty", city:"Cerulean City", type:"water", team:[
+    {name:"Staryu", level:18, types:["water"], moves:["Tackle","Water Gun"]},
+    {name:"Starmie", level:21, types:["water","psychic"], moves:["Tackle","Water Gun","Harden","Bubblebeam"]}
+  ]},
+  {order:3, name:"Lt. Surge", city:"Vermilion City", type:"electric", team:[
+    {name:"Voltorb", level:21, types:["electric"], moves:["Tackle","Screech","Sonic Boom"]},
+    {name:"Pikachu", level:18, types:["electric"], moves:["Thunder Shock","Growl","Thunder Wave","Quick Attack"]},
+    {name:"Raichu", level:24, types:["electric"], moves:["Thunder Shock","Growl","Thunder Wave","Quick Attack"]}
+  ]},
+  {order:4, name:"Erika", city:"Celadon City", type:"grass", team:[
+    {name:"Victreebel", level:29, types:["grass","poison"], moves:["Sleep Powder","Acid","Razor Leaf","Wrap"]},
+    {name:"Tangela", level:24, types:["grass"], moves:["Bind","Absorb","Poison Powder","Sleep Powder"]},
+    {name:"Vileplume", level:29, types:["grass","poison"], moves:["Poison Powder","Stun Spore","Sleep Powder","Petal Dance"]}
+  ]},
+  {order:5, name:"Koga", city:"Fuchsia City", type:"poison", team:[
+    {name:"Koffing", level:37, types:["poison"], moves:["Sludge","Smokescreen","Sludge","Selfdestruct"]},
+    {name:"Muk", level:39, types:["poison"], moves:["Poison Gas","Sludge","Minimize","Selfdestruct"]},
+    {name:"Koffing", level:37, types:["poison"], moves:["Sludge","Smokescreen","Sludge","Selfdestruct"]},
+    {name:"Weezing", level:43, types:["poison"], moves:["Smog","Selfdestruct","Smokescreen","Sludge"]}
+  ]},
+  {order:6, name:"Sabrina", city:"Saffron City", type:"psychic", team:[
+    {name:"Kadabra", level:38, types:["psychic"], moves:["Confusion","Kinesis","Disable","Psychic"]},
+    {name:"Mr. Mime", level:37, types:["psychic","fairy"], moves:["Confusion","Light Screen","Double Slap","Psychic"]},
+    {name:"Venomoth", level:38, types:["bug","poison"], moves:["Psybeam","Stun Spore","Sleep Powder","Leech Life"]},
+    {name:"Alakazam", level:43, types:["psychic"], moves:["Psychic","Recover","Kinesis","Disable"]}
+  ]},
+  {order:7, name:"Blaine", city:"Cinnabar Island", type:"fire", team:[
+    {name:"Growlithe", level:42, types:["fire"], moves:["Ember","Roar","Fire Spin","Take Down"]},
+    {name:"Ponyta", level:40, types:["fire"], moves:["Fire Spin","Stomp","Growl","Tail Whip"]},
+    {name:"Rapidash", level:42, types:["fire"], moves:["Fire Spin","Stomp","Growl","Tail Whip"]},
+    {name:"Arcanine", level:47, types:["fire"], moves:["Fire Spin","Roar","Take Down","Agility"]}
+  ]},
+  {order:8, name:"Giovanni", city:"Viridian City", type:"ground", team:[
+    {name:"Rhyhorn", level:45, types:["ground","rock"], moves:["Stomp","Fury Attack","Horn Drill","Rock Slide"]},
+    {name:"Dugtrio", level:42, types:["ground"], moves:["Slash","Sand Attack","Fissure","Rock Slide"]},
+    {name:"Nidoqueen", level:44, types:["poison","ground"], moves:["Body Slam","Tail Whip","Poison Sting","Earthquake"]},
+    {name:"Nidoking", level:45, types:["poison","ground"], moves:["Thrash","Poison Sting","Horn Drill","Earthquake"]},
+    {name:"Rhydon", level:50, types:["ground","rock"], moves:["Fury Attack","Stomp","Horn Drill","Earthquake"]}
+  ]}
+];

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>National Pokedex - Offline-First</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#8ecae6">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1><span class="num">NATIONAL</span>Poke Dex</h1>
+  <p>Kanto's 151 fully offline · full National Dex loads on demand</p>
+</header>
+
+<nav class="tabs nav-triple">
+  <select id="navEncyclopedia" class="nav-dd" onchange="navPick(this,'nav-encyclopedia')">
+    <option value="" disabled selected>Encyclopedia</option>
+    <option value="dex">Dex</option>
+    <option value="generations">By Generation</option>
+    <option value="detail">Details</option>
+    <option value="gimmick">Gimmick Data</option>
+  </select>
+  <select id="navMisc" class="nav-dd" onchange="navPick(this,'nav-misc')">
+    <option value="" disabled selected>Misc</option>
+    <option value="types">Type Chart</option>
+    <option value="dualtypes">Type Groups</option>
+    <option value="games">Games &amp; Bosses</option>
+  </select>
+  <select id="navData" class="nav-dd" onchange="navPick(this,'nav-data')">
+    <option value="" disabled selected>Data</option>
+    <option value="moves">Ability Search</option>
+    <option value="moveSearch">Move Search</option>
+  </select>
+</nav>
+
+<main>
+  <section id="view-dex" class="view active">
+    <input type="search" id="dexSearch" placeholder="Search by name or number...">
+    <div style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px">
+      <button id="syncNationalBtn" class="back-btn" style="background:#9d1959;color:#fff;padding:9px 16px;border-radius:999px;font-weight:600;width:100%" onclick="loadNationalIndexUI()">Load National Dex Index</button>
+      <p id="nationalIndexStatus" style="color:var(--muted);font-size:0.78rem;margin:6px 0 0">Loads the full species list (names + numbers only, small download). Individual Pokemon still load on demand after this - full bulk sync of the whole National Dex would be thousands of requests and take a long time, so it's opt-in per-Pokemon by default.</p>
+    </div>
+    <p style="color:var(--muted);font-size:0.78rem;text-align:center;margin:-4px 0 12px">Per-generation and full-National sync now live in the <strong>By Generation</strong> tab (Encyclopedia menu) - including Gen 1.</p>
+    <div class="dex-grid" id="dexGrid"></div>
+  </section>
+
+  <section id="view-detail" class="view">
+    <div class="detail-panel" id="detailPanel">
+      <p style="color:var(--muted)">Select a Pokemon from the Dex tab to see details.</p>
+    </div>
+  </section>
+
+  <section id="view-types" class="view">
+    <p style="color:var(--muted);font-size:0.85rem">Rows = attacking type, columns = defending type. Scroll horizontally.</p>
+    <div id="typeChartWrap"></div>
+  </section>
+
+  <section id="view-dualtypes" class="view">
+    <p style="color:var(--muted);font-size:0.85rem">Every typing among the 151 Kanto Pokemon - single and dual - with count and full effectiveness against all 18 types, matching pokemondb's layout. Tap a row to see who has it.</p>
+    <div id="dualTypeWrap"></div>
+  </section>
+
+  <section id="view-moves" class="view">
+    <input type="search" id="moveSearch" placeholder="Search by ability name...">
+    <div id="moveResults"></div>
+  </section>
+
+  <section id="view-moveSearch" class="view">
+    <div style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px">
+      <button id="syncMovesBtn" class="back-btn" style="background:var(--accent-deep);color:#fff;padding:9px 16px;border-radius:999px;font-weight:600;width:100%" onclick="syncAllMoves()">Sync Full Move Database (one-time)</button>
+      <p id="syncMovesStatus" style="color:var(--muted);font-size:0.78rem;margin:6px 0 0">Not synced yet - saves every move's full details offline in one go.</p>
+    </div>
+    <input type="search" id="moveNameSearch" placeholder="Search any move, Gen 1 to Legends: Z-A...">
+    <div style="display:flex;gap:6px;margin-bottom:10px">
+      <select id="moveCatFilter" class="filter-dd" style="flex:1" onchange="renderMoveNameSearch()">
+        <option value="">All Categories</option>
+        <option value="physical">Physical</option>
+        <option value="special">Special</option>
+        <option value="status">Status</option>
+      </select>
+      <select id="movePowerSort" class="filter-dd" style="flex:1" onchange="renderMoveNameSearch()">
+        <option value="">Power: any order</option>
+        <option value="desc">Power: high to low</option>
+        <option value="asc">Power: low to high</option>
+      </select>
+      <select id="moveAccSort" class="filter-dd" style="flex:1" onchange="renderMoveNameSearch()">
+        <option value="">Accuracy: any order</option>
+        <option value="desc">Accuracy: high to low</option>
+        <option value="asc">Accuracy: low to high</option>
+      </select>
+    </div>
+    <p id="moveIndexStatus" style="color:var(--muted);font-size:0.78rem">Loading move list...</p>
+    <div id="moveSearchResults"></div>
+  </section>
+
+  <section id="view-generations" class="view">
+    <p style="color:var(--muted);font-size:0.85rem">Browse and sync by generation instead of one long list. Each button syncs both core data and movesets for that generation only.</p>
+    <div id="generationsWrap"><p style="color:var(--muted);font-size:0.85rem">Loading generation list...</p></div>
+  </section>
+
+  <section id="view-gimmick" class="view">
+    <p style="color:var(--muted);font-size:0.85rem">Mega Evolutions and other alternate forms, pulled from PokeAPI's varieties data. Only shows up for Pokemon whose data you've already loaded (Dex or Details tab).</p>
+    <input type="search" id="gimmickSearch" placeholder="Search a Pokemon name...">
+    <select id="gimmickFilter" class="filter-dd" style="margin-bottom:10px" onchange="renderGimmickSearch()">
+      <option value="">All Types</option>
+      <option value="MEGA">Mega Evolutions</option>
+      <option value="GMAX">Gigantamax</option>
+      <option value="REGIONAL">Regional Variants</option>
+      <option value="FORM">Other Forms</option>
+    </select>
+    <div id="gimmickResults"></div>
+  </section>
+
+  <section id="view-games" class="view">
+    <div id="gamesWrap"></div>
+  </section>
+</main>
+
+<footer>
+  National Pokedex &middot; built for personal offline use<br>
+  <span class="heart">Cool shoutout to Claude for helping build this ⚡</span>
+</footer>
+
+<script src="types_data.js"></script>
+<script src="pokemon_data.js"></script>
+<script src="extra_data.js"></script>
+<script src="icons.js"></script>
+<script src="sprites.js"></script>
+<script src="species_data.js"></script>
+<script src="national_index.js"></script>
+<script src="generations.js"></script>
+<script src="moves_data.js"></script>
+<script src="moveset.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
